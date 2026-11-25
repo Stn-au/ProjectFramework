@@ -1,0 +1,12 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="jumbotron">
+    <h1>@Model.MainHeading</h1>
+    <div class="lead">@Html.Raw(Model.MainDesc)</div>
+</div>
+
+
+

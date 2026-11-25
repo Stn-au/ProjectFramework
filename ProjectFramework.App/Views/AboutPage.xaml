@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProjectFramework.App.Views.AboutPage"
+             Title="About">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+                <!-- KTS Infotech Logo Section -->
+                <Frame BackgroundColor="White" 
+                       HasShadow="True" 
+                       CornerRadius="10" 
+                       Padding="20" 
+                       Margin="0,0,0,20">
+                    <StackLayout HorizontalOptions="Center" Spacing="15">
+                        <!-- Company Logo -->
+                        <Image Source="kts_infotech_frame.png" 
+                               HeightRequest="120" 
+                               WidthRequest="300" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                        
+                       
+                    </StackLayout>
+                </Frame>
+
+                <!-- Project Framework Information -->
+                <Frame BackgroundColor="LightGray" 
+                       HasShadow="True" 
+                       CornerRadius="10" 
+                       Padding="20">
+                    <StackLayout Spacing="15">
+                        <Label Text="About Project Framework" 
+                               FontSize="22" 
+                               FontAttributes="Bold" 
+                               TextColor="Black" 
+                               HorizontalOptions="Center"/>
+                        
+                        <Label Text="This is a .NET MAUI application developed by KTS Infotech, ported from the original Xamarin.Forms Project Framework. It demonstrates modern cross-platform development capabilities and enterprise-grade architecture." 
+                               FontSize="16" 
+                               TextColor="Black" 
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap"/>
+                        
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" Margin="0,10,0,0">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Version:" FontAttributes="Bold" FontSize="14"/>
+                            <Label Grid.Row="0" Grid.Column="1" Text="1.0" FontSize="14"/>
+                            
+                            <Label Grid.Row="1" Grid.Column="0" Text="Platform:" FontAttributes="Bold" FontSize="14"/>
+                            <Label Grid.Row="1" Grid.Column="1" Text=".NET MAUI" FontSize="14"/>
+                            
+                            <Label Grid.Row="2" Grid.Column="0" Text="Developer:" FontAttributes="Bold" FontSize="14"/>
+                            <Label Grid.Row="2" Grid.Column="1" Text="KTS Infotech" FontSize="14"/>
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Company Information -->
+                <Frame BackgroundColor="White" 
+                       HasShadow="True" 
+                       CornerRadius="10" 
+                       Padding="20">
+                    <StackLayout Spacing="10">
+                        <Label Text="Company Information" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="Black" 
+                               HorizontalOptions="Center"/>
+                        
+                        <Label Text="KTS Infotech is a leading technology company specializing in innovative software solutions and creative products. With over two decades of experience, we deliver cutting-edge technology solutions to businesses worldwide." 
+                               FontSize="14" 
+                               TextColor="Black" 
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap"/>
+                        
+                        <Label Text="Our expertise spans across mobile app development, web applications, cloud solutions, and enterprise software development using modern technologies like .NET MAUI, Xamarin, and Azure." 
+                               FontSize="14" 
+                               TextColor="Black" 
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="WordWrap"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Back Button -->
+                <Button Text="Back" 
+                        BackgroundColor="DeepSkyBlue" 
+                        TextColor="White" 
+                        CornerRadius="5" 
+                        FontSize="16"
+                        HeightRequest="50"
+                        Clicked="BackButton_Clicked"/>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

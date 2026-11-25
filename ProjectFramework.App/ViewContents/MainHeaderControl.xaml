@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProjectFramework.App.ViewContents.MainHeaderControl">
+    <ContentView.Content>
+        <Frame BackgroundColor="DeepSkyBlue" 
+               CornerRadius="10" 
+               HasShadow="True" 
+               Margin="10,5,10,5"
+               HeightRequest="70">
+            <StackLayout Orientation="Horizontal" 
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="Start"
+                         HeightRequest="35">
+                <Image Source="dotnet_bot.png" 
+                       Scale="1.0" 
+                       VerticalOptions="Start" 
+                       Margin="0,5,8,0"/>
+                <Label Text="Project Framework" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="White" 
+                       VerticalOptions="Start" 
+                       HorizontalOptions="StartAndExpand"/>
+                <Button Text="☰" 
+                        FontSize="16" 
+                        BackgroundColor="Transparent" 
+                        TextColor="White" 
+                        BorderWidth="0" 
+                        Clicked="MenuButton_Clicked"/>
+            </StackLayout>
+        </Frame>
+    </ContentView.Content>
+</ContentView>

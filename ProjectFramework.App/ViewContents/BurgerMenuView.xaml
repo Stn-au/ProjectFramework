@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProjectFramework.App.ViewContents.BurgerMenuView"
+             Title="Menu">
+    <ContentPage.Content>
+        <StackLayout BackgroundColor="White" 
+                     Padding="20">
+            <Label Text="Menu" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,20"/>
+            
+            <Button Text="Home" 
+                    BackgroundColor="DeepSkyBlue" 
+                    TextColor="White" 
+                    CornerRadius="5" 
+                    Margin="0,5" 
+                    Clicked="HomeButton_Clicked"/>
+            
+            <Button Text="About" 
+                    BackgroundColor="Gray" 
+                    TextColor="White" 
+                    CornerRadius="5" 
+                    Margin="0,5" 
+                    Clicked="AboutButton_Clicked"/>
+            
+            <Button Text="Settings" 
+                    BackgroundColor="Green" 
+                    TextColor="White" 
+                    CornerRadius="5" 
+                    Margin="0,5" 
+                    Clicked="SettingsButton_Clicked"/>
+            
+            <Button x:Name="AuthButton" 
+                    Text="Logout" 
+                    BackgroundColor="Red" 
+                    TextColor="White" 
+                    CornerRadius="5" 
+                    Margin="0,5" 
+                    Clicked="AuthButton_Clicked"/>
+            
+            <Button Text="Close" 
+                    BackgroundColor="DarkGray" 
+                    TextColor="White" 
+                    CornerRadius="5" 
+                    Margin="0,20,0,0" 
+                    Clicked="CloseButton_Clicked"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

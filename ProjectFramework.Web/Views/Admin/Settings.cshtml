@@ -1,0 +1,69 @@
+﻿@model AdminViewModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading"><h4>Configure Site Settings</h4></div>
+    <div class="panel-body">
+        <form method="post" enctype="multipart/form-data" asp-controller="Admin" asp-action="Settings">
+            <div class="container">
+
+                <div class="form-group">
+                    <label for="txtAppName">Application Name:</label><br />
+                    <input type="text" id="txtAppName" class="form-control" value="@Model.AppName" name="AppName" />
+
+                </div>
+                <div class="form-group">
+                    <label for="txMainHeading">Main Heading:</label><br />
+                    <input type="text" id="txMainHeading" class="form-control" value="@Model.MainHeading" name="MainHeading"/>
+                </div>
+                <div class="form-group">
+                    <label for="txMainDesc">Main Description:</label><br />
+                    <textarea id="txMainDesc" class="form-control" name="MainDesc">@Model.MainDesc</textarea>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" asp-for="IsChecked" id="txEnableMobAuth" name="EnableMobAuth" />
+                    <label for="txEnableMobAuth">Enable Authentication Check for Mobile API Calls</label>
+
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" asp-for="IsRealTimeCommunicationChecked" id="txEnableRealTimeCommunication" name="EnableRealTimeCommunication" />
+                    <label for="txEnableRealTimeCommunication">Enable Real Time Communication</label>
+
+                </div>
+                <input type="submit" value="Update" class="btn btn-primary" />
+                <button type="button" id="btnTestNotification" class="btn btn-info" style="margin-left: 10px;">Send Test Notification</button>
+                <br /><br />
+                <label> @Model.StatusString </label>
+            </div>
+        </form>
+    </div>
+    </div>
+
+<script>
+document.getElementById('btnTestNotification').addEventListener('click', function() {
+    var message = prompt('Enter test message (or leave empty for default):', 'Test notification from Admin Panel');
+    if (message !== null) {
+        fetch('/Admin/SendTestNotification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'message=' + encodeURIComponent(message)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Test notification sent successfully!');
+            } else {
+                alert('Failed to send test notification: ' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('Error sending test notification: ' + error);
+        });
+    }
+});
+</script>
+

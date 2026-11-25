@@ -1,0 +1,29 @@
+﻿@model AdminViewModel
+@{
+    ViewData["Title"] = "Contact Settings";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading"><h4>Configure Contact Settings</h4></div>
+    <div class="panel-body">
+        <form method="post" asp-controller="Admin" asp-action="MoreSettings">
+            <div class="container">
+
+                <div class="form-group">
+                    <label for="txtEmail">Support Email:</label><br />
+                    <input type="email" id="txtEmail" class="form-control" value="@Model.Email" name="Email" placeholder="support@example.com" />
+                </div>
+
+                <div class="form-group">
+                    <label for="txtPhone">Contact Phone:</label><br />
+                    <input type="text" id="txtPhone" class="form-control" value="@Model.Phone" name="Phone" placeholder="+91 9876543210" />
+                </div>
+
+                <input type="submit" value="Update" class="btn btn-primary" />
+                <br /><br />
+                <label>@Model.StatusString</label>
+            </div>
+        </form>
+    </div>
+</div>
+
