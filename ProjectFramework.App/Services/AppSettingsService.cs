@@ -13,6 +13,8 @@ namespace ProjectFramework.App.Services
         private const string AppNameKey = "AppName";
         private const string MainHeadingKey = "MainHeading";
         private const string MainDescKey = "MainDesc";
+        private const string SupportEmailKey = "SupportEmail";
+        private const string ContactPhoneKey = "ContactPhone";
         private const string EnableRealTimeCommunicationKey = "EnableRealTimeCommunication";
 
         public Task<int> GetUserIdAsync()
@@ -65,7 +67,9 @@ namespace ProjectFramework.App.Services
             {
                 AppName = Preferences.Default.Get(AppNameKey, string.Empty),
                 MainHeading = Preferences.Default.Get(MainHeadingKey, string.Empty),
-                MainDesc = Preferences.Default.Get(MainDescKey, string.Empty)
+                MainDesc = Preferences.Default.Get(MainDescKey, string.Empty),
+                Email = Preferences.Default.Get(SupportEmailKey, string.Empty),
+                Phone = Preferences.Default.Get(ContactPhoneKey, string.Empty)
             };
             return Task.FromResult(settings);
         }
@@ -77,6 +81,8 @@ namespace ProjectFramework.App.Services
                 Preferences.Default.Set(AppNameKey, settings.AppName ?? string.Empty);
                 Preferences.Default.Set(MainHeadingKey, settings.MainHeading ?? string.Empty);
                 Preferences.Default.Set(MainDescKey, settings.MainDesc ?? string.Empty);
+                Preferences.Default.Set(SupportEmailKey, settings.Email ?? string.Empty);
+                Preferences.Default.Set(ContactPhoneKey, settings.Phone ?? string.Empty);
             }
             return Task.CompletedTask;
         }
@@ -89,6 +95,8 @@ namespace ProjectFramework.App.Services
             Preferences.Default.Remove(AppNameKey);
             Preferences.Default.Remove(MainHeadingKey);
             Preferences.Default.Remove(MainDescKey);
+            Preferences.Default.Remove(SupportEmailKey);
+            Preferences.Default.Remove(ContactPhoneKey);
             Preferences.Default.Remove(EnableRealTimeCommunicationKey);
             return Task.CompletedTask;
         }

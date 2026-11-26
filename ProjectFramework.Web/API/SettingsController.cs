@@ -48,6 +48,8 @@ namespace ProjectFramework.Web.API
                     appSettings.AppName = _settingsBLL.GetValue("AppName");
                     appSettings.MainHeading = _settingsBLL.GetValue("MainHeading");
                     appSettings.MainDesc = _settingsBLL.GetValue("MainDesc");
+                    appSettings.Email = _settingsBLL.GetValue("Email");
+                    appSettings.Phone = _settingsBLL.GetValue("Phone");
                     
                     Console.WriteLine($"DEBUG: Settings retrieved successfully. AppName: {appSettings.AppName}");
                     Console.WriteLine($"DEBUG: MainHeading: {appSettings.MainHeading}");
@@ -140,7 +142,13 @@ namespace ProjectFramework.Web.API
                     
                     if (!string.IsNullOrEmpty(Settings.MainDesc))
                         _settingsBLL.SetValue("MainDesc", Settings.MainDesc);
-                    
+
+                    if (!string.IsNullOrEmpty(Settings.Email))
+                        _settingsBLL.SetValue("Email", Settings.Email);
+
+                    if (!string.IsNullOrEmpty(Settings.Phone))
+                        _settingsBLL.SetValue("Phone", Settings.Phone);
+
                     Console.WriteLine("DEBUG: Settings updated successfully");
                     
                     // Send real-time update to all connected clients

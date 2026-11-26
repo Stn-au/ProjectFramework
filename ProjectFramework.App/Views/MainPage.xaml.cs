@@ -43,6 +43,8 @@ namespace ProjectFramework.App.Views
                     lblAppName.Text = settings.AppName;
                     lblMainTitle.Text = settings.MainHeading;
                     lblMainDesc.Text = settings.MainDesc;
+                    lblEmail.Text = settings.Email;
+                    lblPhone.Text = settings.Phone;
                 }
             }
             catch (Exception ex)
@@ -161,6 +163,8 @@ namespace ProjectFramework.App.Views
                             lblAppName.Text = webSettings.AppName;
                             lblMainTitle.Text = webSettings.MainHeading;
                             lblMainDesc.Text = webSettings.MainDesc;
+                            lblEmail.Text = webSettings.Email;
+                            lblPhone.Text = webSettings.Phone;
                             AddToMessageLog("Settings refreshed from server due to real-time update.");
                         });
                     }
@@ -200,7 +204,9 @@ namespace ProjectFramework.App.Views
                     lblAppName.Text = webSettings.AppName;
                     lblMainTitle.Text = webSettings.MainHeading;
                     lblMainDesc.Text = webSettings.MainDesc;
-                    
+                    lblEmail.Text = webSettings.Email;
+                    lblPhone.Text = webSettings.Phone;
+
                     // Save web settings to local storage
                     await _settingsService.SetAppSettingsAsync(webSettings);
                     
@@ -216,6 +222,8 @@ namespace ProjectFramework.App.Views
                         lblAppName.Text = localSettings.AppName;
                         lblMainTitle.Text = localSettings.MainHeading;
                         lblMainDesc.Text = localSettings.MainDesc;
+                        lblEmail.Text = localSettings.Email;
+                        lblPhone.Text = localSettings.Phone;
                         lblStatus.Text = "Web API returned null, using local settings";
                         lblStatus.TextColor = Colors.Orange;
                     }
@@ -260,7 +268,9 @@ namespace ProjectFramework.App.Views
                 {
                     AppName = lblAppName.Text,
                     MainHeading = lblMainTitle.Text,
-                    MainDesc = lblMainDesc.Text
+                    MainDesc = lblMainDesc.Text,
+                    Email=lblEmail.Text,
+                    Phone=lblPhone.Text
                 };
                 
                 // Debug: Log what we're about to send

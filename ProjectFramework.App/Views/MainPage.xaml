@@ -89,7 +89,58 @@
                                         TextColor="Black" />
                             </Grid>
                         </Frame>
-                        
+
+                        <Frame Padding="10,5" 
+                               HasShadow="True" 
+                               CornerRadius="5" 
+                               BorderColor="DeepSkyBlue" 
+                               Margin="0,10,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="40" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="40" />
+                                </Grid.ColumnDefinitions>
+                                <Entry Grid.Column="1" 
+                                       x:Name="lblEmail"
+                                       HorizontalOptions="FillAndExpand"
+                                       VerticalOptions="Center"
+                                       Placeholder="Enter Support Email"
+                                       Keyboard="Email"
+                                       FontSize="Small"
+                                       TextColor="Black" />
+                            </Grid>
+                        </Frame>
+
+                        <Frame Padding="10,5" 
+                               HasShadow="True" 
+                               CornerRadius="5" 
+                               BorderColor="DeepSkyBlue" 
+                               Margin="0,10,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="40" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="40" />
+                                </Grid.ColumnDefinitions>
+                                <Entry Grid.Column="1" 
+                                       x:Name="lblPhone"
+                                       HorizontalOptions="FillAndExpand"
+                                       VerticalOptions="Center"
+                                       Placeholder="Enter Contact Phone"
+                                       Keyboard="Telephone"
+                                       FontSize="Small"
+                                       TextColor="Black" />
+                            </Grid>
+                        </Frame>
+
+
                         <Button BackgroundColor="Green" 
                                 Text="Get Settings" 
                                 VerticalOptions="EndAndExpand" 

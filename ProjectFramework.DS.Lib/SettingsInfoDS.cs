@@ -10,12 +10,16 @@ namespace ProjectFramework.DS.Lib
         public string MainHeading { get; set; }
 
         public string MainDesc { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
 
         public AppSettings()
         {
             AppName = "";
             MainHeading = "";
             MainDesc = "";
+            Email = "";
+            Phone = "";
         }
     }
 }
