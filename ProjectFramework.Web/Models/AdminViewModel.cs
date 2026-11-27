@@ -17,6 +17,7 @@ namespace ProjectFramework.Web.Models
         //New Settings page
         public string Email { get; set; }
         public string Phone { get; set; }
+        public string ContactPhoto { get; set; }
         public AdminViewModel()
         {
             LoadSettings();
@@ -44,6 +45,7 @@ namespace ProjectFramework.Web.Models
             }
             Email = SettingsBLLObj.GetValue("Email");
             Phone = SettingsBLLObj.GetValue("Phone");
+            ContactPhoto = SettingsBLLObj.GetValue("ContactPhoto");
         }
         public bool UpdateSettings()
         {
@@ -69,6 +71,10 @@ namespace ProjectFramework.Web.Models
             {
                 SettingsBLLObj.SetValue("Email", Email ?? "");
                 SettingsBLLObj.SetValue("Phone", Phone ?? "");
+                if (!string.IsNullOrEmpty(ContactPhoto))
+                {
+                    SettingsBLLObj.SetValue("ContactPhoto", ContactPhoto);
+                }
                 LoadSettings();
                 return true;
             }

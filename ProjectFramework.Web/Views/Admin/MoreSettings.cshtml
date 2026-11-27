@@ -3,27 +3,56 @@
     ViewData["Title"] = "Contact Settings";
 }
 
-<div class="panel panel-primary">
-    <div class="panel-heading"><h4>Configure Contact Settings</h4></div>
-    <div class="panel-body">
-        <form method="post" asp-controller="Admin" asp-action="MoreSettings">
-            <div class="container">
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Contact Settings</h5>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" asp-controller="Admin" asp-action="MoreSettings">
 
-                <div class="form-group">
-                    <label for="txtEmail">Support Email:</label><br />
+                <div class="text-center mb-3">
+                    @if (!string.IsNullOrEmpty(Model.ContactPhoto))
+                    {
+                        <img src="data:image/png;base64,@Model.ContactPhoto"
+                             alt="Contact Person"
+                             style="width: 95px; height: 95px; object-fit: cover; border-radius: 50%; border: 2px solid #007bff; padding: 2px;" />
+                    }
+                    else
+                    {
+                        <div style="width: 95px; height: 95px; border-radius: 50%; background-color: #e9ecef; border: 2px solid #007bff; display: inline-flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://w3.org" width="52" height="52" fill="#007bff" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                            </svg>
+                        </div>
+                    }
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="filePhoto" class="font-weight-bold">Contact Person Photo</label><br />
+                    <input type="file" id="filePhoto" class="form-control-file" name="PhotoFile" accept="image/*" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="txtEmail" class="font-weight-bold">Support Email</label>
                     <input type="email" id="txtEmail" class="form-control" value="@Model.Email" name="Email" placeholder="support@example.com" />
                 </div>
 
-                <div class="form-group">
-                    <label for="txtPhone">Contact Phone:</label><br />
+                <div class="form-group mb-4">
+                    <label for="txtPhone" class="font-weight-bold">Contact Phone</label>
                     <input type="text" id="txtPhone" class="form-control" value="@Model.Phone" name="Phone" placeholder="+91 9876543210" />
                 </div>
 
-                <input type="submit" value="Update" class="btn btn-primary" />
-                <br /><br />
-                <label>@Model.StatusString</label>
-            </div>
-        </form>
+                <button type="submit" class="btn btn-primary px-4">Update</button>
+
+                @if (!string.IsNullOrEmpty(Model.StatusString))
+                {
+                    <div class="alert alert-success mt-3 mb-0 py-2">
+                        @Model.StatusString
+                    </div>
+                }
+            </form>
+        </div>
     </div>
 </div>
-

@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.SignalR;
 using ProjectFramework.Web.Models;
 using ProjectFramework.Web.Hubs;
 using ProjectFramework.DS.Lib;
+using System.IO;
 
 namespace ProjectFramework.Web.Controllers
 {
@@ -40,10 +41,21 @@ namespace ProjectFramework.Web.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> MoreSettings(string Email, string Phone)
+        public async Task<IActionResult> MoreSettings(string Email, string Phone, IFormFile PhotoFile)
         {
             AdminSettings.Email = Email;
             AdminSettings.Phone = Phone;
+
+            if (PhotoFile !=null && PhotoFile.Length >0)
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    await PhotoFile.CopyToAsync(memoryStream);
+                    byte[] imageBytes = memoryStream.ToArray();
+                    AdminSettings.ContactPhoto = Convert.ToBase64String(imageBytes);
+
+                }
+            }
 
             bool updateSuccess = AdminSettings.UpdateExtraSettings();
 
