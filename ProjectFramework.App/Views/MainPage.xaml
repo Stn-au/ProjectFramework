@@ -67,7 +67,7 @@
                                        TextColor="Black" />
                             </Grid>
                         </Frame>
-                        
+
                         <Frame Padding="10,5" 
                                HasShadow="True" 
                                CornerRadius="5" 
@@ -90,58 +90,72 @@
                             </Grid>
                         </Frame>
 
-                        <Frame Padding="10,5" 
-                               HasShadow="True" 
-                               CornerRadius="5" 
-                               BorderColor="DeepSkyBlue" 
-                               Margin="0,10,0,0">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="40" />
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="30" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="40" />
-                                </Grid.ColumnDefinitions>
-                                <Entry Grid.Column="1" 
-                                       x:Name="lblEmail"
-                                       HorizontalOptions="FillAndExpand"
-                                       VerticalOptions="Center"
-                                       Placeholder="Enter Support Email"
-                                       Keyboard="Email"
-                                       FontSize="Small"
-                                       TextColor="Black" />
-                            </Grid>
+                        <!-- Grouped Contact Settings  -->
+                <Frame CornerRadius="8"
+                               HasShadow="False"
+                               BorderColor="LightSteelBlue"
+                               BackgroundColor="#F4F8FB"
+                               Padding="12"
+                               Margin="0,15,0,0">
+                    <StackLayout Spacing="8">
+                        <Label Text="Contact Settings"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="DarkBlue" />
+
+                        <BoxView BackgroundColor="LightSteelBlue" HeightRequest="1" />
+
+                        <!-- Circular Contact Person Photo -->
+                        <Frame WidthRequest="85"
+                                       HeightRequest="85"
+                                       CornerRadius="42"
+                                       Padding="0"
+                                       IsClippedToBounds="True"
+                                       BorderColor="DeepSkyBlue"
+                                       HorizontalOptions="Center"
+                                       Margin="0,5,0,5">
+                            <Image x:Name="imgContactPhoto"
+                                           Source="dotnet_bot.png"
+                                           Aspect="AspectFill" />
                         </Frame>
 
-                        <Frame Padding="10,5" 
-                               HasShadow="True" 
-                               CornerRadius="5" 
-                               BorderColor="DeepSkyBlue" 
-                               Margin="0,10,0,0">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="40" />
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="30" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="40" />
-                                </Grid.ColumnDefinitions>
-                                <Entry Grid.Column="1" 
-                                       x:Name="lblPhone"
-                                       HorizontalOptions="FillAndExpand"
-                                       VerticalOptions="Center"
-                                       Placeholder="Enter Contact Phone"
-                                       Keyboard="Telephone"
-                                       FontSize="Small"
-                                       TextColor="Black" />
-                            </Grid>
+                        <Label Text="Support Email"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="DimGray" />
+                        <Frame Padding="10,2"
+                                       HasShadow="False"
+                                       CornerRadius="5"
+                                       BorderColor="DeepSkyBlue"
+                                       BackgroundColor="White">
+                            <Entry x:Name="lblEmail"
+                                           Placeholder="Enter Support Email"
+                                           Keyboard="Email"
+                                           FontSize="Small"
+                                           TextColor="Black" />
                         </Frame>
 
+                        <Label Text="Contact Phone"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="DimGray"
+                                       Margin="0,4,0,0" />
+                        <Frame Padding="10,2"
+                                       HasShadow="False"
+                                       CornerRadius="5"
+                                       BorderColor="DeepSkyBlue"
+                                       BackgroundColor="White">
+                            <Entry x:Name="lblPhone"
+                                           Placeholder="Enter Contact Phone"
+                                           Keyboard="Telephone"
+                                           FontSize="Small"
+                                           TextColor="Black" />
+                        </Frame>
+                    </StackLayout>
+                </Frame>
 
-                        <Button BackgroundColor="Green" 
+
+                <Button BackgroundColor="Green" 
                                 Text="Get Settings" 
                                 VerticalOptions="EndAndExpand" 
                                 CornerRadius="5" 

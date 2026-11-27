@@ -12,6 +12,7 @@ namespace ProjectFramework.DS.Lib
         public string MainDesc { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
+        public string ContactPhoto { get; set; }
 
         public AppSettings()
         {
@@ -20,6 +21,7 @@ namespace ProjectFramework.DS.Lib
             MainDesc = "";
             Email = "";
             Phone = "";
+            ContactPhoto = "";
         }
     }
 }

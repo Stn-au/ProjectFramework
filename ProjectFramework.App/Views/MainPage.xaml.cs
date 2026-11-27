@@ -33,6 +33,16 @@ namespace ProjectFramework.App.Views
             lblStatus.TextColor = Colors.Red;
         }
 
+        private void DisplayContactPhoto(string base64Photo)
+        {
+            if (!string.IsNullOrEmpty(base64Photo))
+            {
+                byte[] imageBytes = Convert.FromBase64String(base64Photo);
+                imgContactPhoto.Source = ImageSource.FromStream(() => new System.IO.MemoryStream(imageBytes));
+            }
+        }
+
+
         private async void LoadSettings()
         {
             try
@@ -45,6 +55,7 @@ namespace ProjectFramework.App.Views
                     lblMainDesc.Text = settings.MainDesc;
                     lblEmail.Text = settings.Email;
                     lblPhone.Text = settings.Phone;
+                    DisplayContactPhoto(settings.ContactPhoto);
                 }
             }
             catch (Exception ex)
@@ -165,6 +176,7 @@ namespace ProjectFramework.App.Views
                             lblMainDesc.Text = webSettings.MainDesc;
                             lblEmail.Text = webSettings.Email;
                             lblPhone.Text = webSettings.Phone;
+                            DisplayContactPhoto(webSettings.ContactPhoto);
                             AddToMessageLog("Settings refreshed from server due to real-time update.");
                         });
                     }
@@ -206,6 +218,7 @@ namespace ProjectFramework.App.Views
                     lblMainDesc.Text = webSettings.MainDesc;
                     lblEmail.Text = webSettings.Email;
                     lblPhone.Text = webSettings.Phone;
+                    DisplayContactPhoto(webSettings.ContactPhoto);
 
                     // Save web settings to local storage
                     await _settingsService.SetAppSettingsAsync(webSettings);
@@ -224,6 +237,7 @@ namespace ProjectFramework.App.Views
                         lblMainDesc.Text = localSettings.MainDesc;
                         lblEmail.Text = localSettings.Email;
                         lblPhone.Text = localSettings.Phone;
+                        DisplayContactPhoto(localSettings.ContactPhoto);
                         lblStatus.Text = "Web API returned null, using local settings";
                         lblStatus.TextColor = Colors.Orange;
                     }

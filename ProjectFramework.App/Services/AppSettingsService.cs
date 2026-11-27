@@ -15,6 +15,7 @@ namespace ProjectFramework.App.Services
         private const string MainDescKey = "MainDesc";
         private const string SupportEmailKey = "SupportEmail";
         private const string ContactPhoneKey = "ContactPhone";
+        private const string ContactPhotoKey = "ContactPhoto";
         private const string EnableRealTimeCommunicationKey = "EnableRealTimeCommunication";
 
         public Task<int> GetUserIdAsync()
@@ -69,7 +70,8 @@ namespace ProjectFramework.App.Services
                 MainHeading = Preferences.Default.Get(MainHeadingKey, string.Empty),
                 MainDesc = Preferences.Default.Get(MainDescKey, string.Empty),
                 Email = Preferences.Default.Get(SupportEmailKey, string.Empty),
-                Phone = Preferences.Default.Get(ContactPhoneKey, string.Empty)
+                Phone = Preferences.Default.Get(ContactPhoneKey, string.Empty),
+                ContactPhoto=Preferences.Default.Get(ContactPhotoKey,string.Empty)
             };
             return Task.FromResult(settings);
         }
@@ -83,6 +85,7 @@ namespace ProjectFramework.App.Services
                 Preferences.Default.Set(MainDescKey, settings.MainDesc ?? string.Empty);
                 Preferences.Default.Set(SupportEmailKey, settings.Email ?? string.Empty);
                 Preferences.Default.Set(ContactPhoneKey, settings.Phone ?? string.Empty);
+                Preferences.Default.Set(ContactPhotoKey, settings.ContactPhoto ?? string.Empty);
             }
             return Task.CompletedTask;
         }

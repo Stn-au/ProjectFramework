@@ -50,6 +50,7 @@ namespace ProjectFramework.Web.API
                     appSettings.MainDesc = _settingsBLL.GetValue("MainDesc");
                     appSettings.Email = _settingsBLL.GetValue("Email");
                     appSettings.Phone = _settingsBLL.GetValue("Phone");
+                    appSettings.ContactPhoto = _settingsBLL.GetValue("ContactPhoto");
                     
                     Console.WriteLine($"DEBUG: Settings retrieved successfully. AppName: {appSettings.AppName}");
                     Console.WriteLine($"DEBUG: MainHeading: {appSettings.MainHeading}");
