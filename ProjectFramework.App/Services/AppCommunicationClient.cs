@@ -29,6 +29,9 @@ namespace ProjectFramework.App.Services
             
             // Set timeout to prevent hanging requests
             _httpClient.Timeout = TimeSpan.FromSeconds(30);
+            var authBytes = System.Text.Encoding.ASCII.GetBytes("11344541:60-dayfreetrial");
+            _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String(authBytes));
+
         }
 
         public void SetUserCredentials(int customerID, string customerEmail, string authenticationToken)

@@ -66,6 +66,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\ProjectFramework.BLL\ProjectFramework.BLL.csproj" />
 		<ProjectReference Include="..\ProjectFramework.DS.Lib\ProjectFramework.DS.Lib.csproj" />
 	</ItemGroup>
 

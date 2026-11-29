@@ -20,11 +20,12 @@ namespace ProjectFramework.App
         public static string AzureTestURL = "http://testaspnet.virtualtutor.co.in/";
         
         // For now, use test hosting URL
-        public static string AzureBackendUrl = LocalDevelepmentURL;
+        public static string AzureBackendUrl = "https://stace4-001-site1.jtempurl.com/";
         
         // List of URLs to try for connection
         public static List<string> BackendUrls = new List<string>
         {
+            AzureBackendUrl,
             LocalDevelepmentURL,        // https://localhost:44379/ (IIS Express SSL)
             LocalDevelepmentHTTPSURL,   // https://localhost:5001/ (Kestrel SSL)
             LocalDevelepmentHTTPURL,    // http://localhost:5000/ (Kestrel HTTP)
