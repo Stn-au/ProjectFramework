@@ -3,12 +3,12 @@
     ViewData["Title"] = "Contact Settings";
 }
 
-<div class="container mt-4" style="max-width: 600px;">
-    <div class="card shadow-sm border-primary">
-        <div class="card-header bg-primary text-white">
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm" style=" border:1px solid #d1d5db;">
+        <div class="card-header text-white py3" style="background-color:#001a80;">
             <h5 class="mb-0">Contact Settings</h5>
         </div>
-        <div class="card-body">
+        <div class="card-body p-4">
             <form method="post" enctype="multipart/form-data" asp-controller="Admin" asp-action="MoreSettings">
 
                 <div class="text-center mb-3">
@@ -16,12 +16,12 @@
                     {
                         <img src="data:image/png;base64,@Model.ContactPhoto"
                              alt="Contact Person"
-                             style="width: 95px; height: 95px; object-fit: cover; border-radius: 50%; border: 2px solid #007bff; padding: 2px;" />
+                             style="width: 95px; height: 95px; object-fit: cover; border-radius: 50%; border: 2px solid #001a80; padding: 2px;" />
                     }
                     else
                     {
-                        <div style="width: 95px; height: 95px; border-radius: 50%; background-color: #e9ecef; border: 2px solid #007bff; display: inline-flex; align-items: center; justify-content: center;">
-                            <svg xmlns="http://w3.org" width="52" height="52" fill="#007bff" viewBox="0 0 16 16">
+                        <div style="width: 95px; height: 95px; border-radius: 50%; background-color: #e9ecef; border: 2px solid #001a80; display: inline-flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://w3.org" width="52" height="52" fill="#001a80" viewBox="0 0 16 16">
                                 <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
                                 <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
                             </svg>
@@ -44,7 +44,8 @@
                     <input type="text" id="txtPhone" class="form-control" value="@Model.Phone" name="Phone" placeholder="+91 9876543210" />
                 </div>
 
-                <button type="submit" class="btn btn-primary px-4">Update</button>
+                <button type="submit" class="btn px-4" style="background-color: #001a80; border-color: #001a80; color: #ffffff;">Update</button>
+
 
                 @if (!string.IsNullOrEmpty(Model.StatusString))
                 {
