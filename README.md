@@ -1,5 +1,5 @@
-# ProjectFramework
 
+ 
 A full-stack cross-platform application built with **ASP.NET Core Web API** and **.NET MAUI**, hosted on **SmarterASP.NET**.
 
 ## Overview
@@ -20,3 +20,10 @@ A full-stack cross-platform application built with **ASP.NET Core Web API** and 
 * **Contact Settings Management:** Edit **Support Email**, **Contact Phone**, and **Contact Photo** through the web admin portal (`/api/Admin/MoreSettings`).
 * **Live Cloud Sync:** Retrieve updated settings and images directly inside the .NET MAUI app using **Get Settings**.
 * **Cross-Platform Support:** Configured to run on both Windows (`net8.0-windows`) and Android (`net8.0-android`).
+
+## Demo Video
+### 1. ProjectFramework Demo (Web)
+[![ProjectFramework Demo](https://youtube.com)](https://youtu.be/PZK-M82MEdo)
+
+### 2. ProjectFramework Android App Demo
+[![ProjectFramework Android App Demo](https://youtube.com)](https://youtu.be)
